@@ -22,6 +22,9 @@ python3-yaml python3-types-pyyaml \
 python3-requests python3-types-requests \
 python3-torch
 
+RUN dnf install -y \
+python3-sphinx python3-sphinx_rtd_theme
+
 RUN curl https://developer.download.nvidia.com/compute/cuda/repos/fedora44/x86_64/cuda-fedora44.repo > /etc/yum.repos.d/cuda.repo
 RUN dnf install -y \
 util-linux \
