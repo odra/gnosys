@@ -17,6 +17,9 @@ python3-yaml python3-types-pyyaml \
 python3-requests python3-types-requests \
 python3-torch
 
+RUN dnf install -y \
+python3-sphinx python3-sphinx_rtd_theme
+
 RUN pip install tiktoken pytest-sugar
 
 RUN dnf clean all
