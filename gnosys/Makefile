@@ -6,8 +6,8 @@ PY := /usr/bin/python
 PYTEST := $(PY) -m pytest
 PYTEST_OPTS :=
 # mypy vars
-MYPY := /usr/bin/mypy
-MYPY_OPTS := --strict
+TYPE_CHECKER := /usr/local/bin/pyrefly check
+TYPE_CHECKER_OPTS :=
 # project vars
 SRC_DIR := $(MAKEFILE_DIR)src
 TEST_DIR := $(MAKEFILE_DIR)test
@@ -22,11 +22,11 @@ clean:
 
 .PHONY: test/types/gnosys
 test/types/gnosys:
-	$(MYPY) $(MYPY_OPTS) $(SRC_DIR)/gnosys
+	$(TYPE_CHECKER) $(TYPE_CHECKER_OPTS) $(SRC_DIR)/gnosys
 
 .PHONY: test/types/gnosys_llmbs
 test/types/gnosys_llmbs:
-	$(MYPY) $(MYPY_OPTS) $(SRC_DIR)/gnosys_llmbs
+	$(TYPE_CHECKER) $(TYPE_CHECKER_OPTS) $(SRC_DIR)/gnosys_llmbs
 
 .PHONY: test/types
 test/types: test/types/gnosys test/types/gnosys_llmbs

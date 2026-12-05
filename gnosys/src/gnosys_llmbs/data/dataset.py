@@ -38,9 +38,9 @@ class GptDataset(Dataset[TensorTuple]):
         """Return dataset length"""
         return len(self.input_ids)
 
-    def __getitem__(self, idx: int) -> TensorTuple:
+    def __getitem__(self, index: int) -> TensorTuple:
         """
         Retrieve a dataset item both input_id and
         target_id as a tuple.
         """
-        return (self.input_ids[idx], self.target_ids[idx])
+        return (self.input_ids[index], self.target_ids[index])
