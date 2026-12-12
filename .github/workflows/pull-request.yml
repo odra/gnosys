@@ -1,0 +1,43 @@
+name: ci/pr
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - dev
+jobs:
+  test-gnosys:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+
+      - name: Install System Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt install -y \
+          make \
+          python3 python3-dev \
+          rustc cargo
+
+      - name: Install Python Dependencies
+        run: |
+          sudo apt install -y \
+          python3-pytest \
+          python3-click \
+          python3-yaml python3-types-pyyaml \
+          python3-requests python3-types-requests \
+          python3-torch
+
+          sudo pip install --break-system-packages tiktoken pytest-sugar pyrefly 
+
+      - name: Test Typehints
+        run: make test/types
+        working-directory: ./gnosys/
+
+      - name: Test Gnosys Core
+        run: make test/gnosys
+        working-directory: ./gnosys/
+
+      - name: Test Gnosys LLM Build System
+        run: make test/gnosys_llmbs
+        working-directory: ./gnosys/
