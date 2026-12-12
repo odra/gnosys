@@ -1,0 +1,21 @@
+---
+name: test / linters
+on:  # yamllint disable-line rule:truthy
+  workflow_dispatch: {}
+  workflow_call: {}
+
+jobs:
+  yaml:
+    runs-on: ubuntu-latest
+    steps:
+      # v7.0.1
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Install System Dependencies
+        run: |
+          sudo apt update -y
+          sudo apt install yamllint
+
+      - name: Run yamllint
+        run: yamllint .
