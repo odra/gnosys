@@ -24,20 +24,20 @@ clean:
 test/types/gnosys:
 	$(TYPE_CHECKER) $(TYPE_CHECKER_OPTS) $(SRC_DIR)/gnosys
 
-.PHONY: test/types/gnosys_llmbs
-test/types/gnosys_llmbs:
-	$(TYPE_CHECKER) $(TYPE_CHECKER_OPTS) $(SRC_DIR)/gnosys_llmbs
+.PHONY: test/types/ballm
+test/types/ballm:
+	$(TYPE_CHECKER) $(TYPE_CHECKER_OPTS) $(SRC_DIR)/ballm
 
 .PHONY: test/types
-test/types: test/types/gnosys test/types/gnosys_llmbs
+test/types: test/types/gnosys test/types/ballm
 
 .PHONY: test/gnosys
 test/gnosys:
 	PYTHONPATH=$(SRC_DIR) $(PYTEST) $(PYTEST_OPTS) $(TEST_DIR)/gnosys
 
-.PHONY: test/gnosys_llmbs
-test/gnosys_llmbs:
-	PYTHONPATH=$(SRC_DIR) $(PYTEST) $(PYTEST_OPTS) $(TEST_DIR)/gnosys_llmbs
+.PHONY: test/ballm
+test/ballm:
+	PYTHONPATH=$(SRC_DIR) $(PYTEST) $(PYTEST_OPTS) $(TEST_DIR)/ballm
 
 .PHONY: test
-test: test/types test/gnosys test/gnosys_llmbs
+test: test/types test/gnosys test/ballm

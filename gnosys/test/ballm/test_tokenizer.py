@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# gnosys.tokenizer tests
+# ballm.tokenizer tests
 # Copyright (C) 2026 Leonardo Rossetti
 
-from gnosys_llmbs.tokenizer import Tokenizer
+from ballm.tokenizer import Tokenizer
 
 
 def test_simple_ok():

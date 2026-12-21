@@ -40,6 +40,6 @@ jobs:
         run: make test/gnosys
         working-directory: ./gnosys/
 
-      - name: Test Gnosys LLM Build System
-        run: make test/gnosys_llmbs
+      - name: Test Sample LLM Build System (ballm)
+        run: make test/ballm
         working-directory: ./gnosys/

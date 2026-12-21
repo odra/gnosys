@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# gnosys.cli:build_llm tests
+# ballm.cli:build_llm tests
 # Copyright (C) 2026 Leonardo Rossetti
 
 import logging
 from unittest.mock import MagicMock, patch
 
-from gnosys_llmbs.cli import cli
+from ballm.cli import cli
 
 
 def test_build_llm_err(cli_runner):
@@ -22,21 +22,21 @@ def test_build_llm_ok(cli_runner, fixdir, caplog):
 
     assert 0 == res.exit_code
     assert [
-    'Pipeline<llm_pipeline>.PipelineStep<gnosys_llmbs.llm.pipeline:_fetch_datasources>.start',
+    'Pipeline<llm_pipeline>.PipelineStep<ballm.llm.pipeline:_fetch_datasources>.start',
     f'Loading source: file://{fixdir}/the_verdict.txt',
     'Loaded',
-    'Pipeline<llm_pipeline>.PipelineStep<gnosys_llmbs.llm.pipeline:_fetch_datasources>.done',
-    'Pipeline<llm_pipeline>.PipelineStep<gnosys_llmbs.llm.pipeline:encode_datasources>.start',
+    'Pipeline<llm_pipeline>.PipelineStep<ballm.llm.pipeline:_fetch_datasources>.done',
+    'Pipeline<llm_pipeline>.PipelineStep<ballm.llm.pipeline:encode_datasources>.start',
     'Initializing tokenization process...',
     'Total Tokens: 5146',
-    'Pipeline<llm_pipeline>.PipelineStep<gnosys_llmbs.llm.pipeline:encode_datasources>.done',
-    'Pipeline<llm_pipeline>.PipelineStep<gnosys_llmbs.llm.pipeline:create_torch_dataloader>.start',
+    'Pipeline<llm_pipeline>.PipelineStep<ballm.llm.pipeline:encode_datasources>.done',
+    'Pipeline<llm_pipeline>.PipelineStep<ballm.llm.pipeline:create_torch_dataloader>.start',
     'Creating Pytorch GPT Dataloader...',
-    'Pipeline<llm_pipeline>.PipelineStep<gnosys_llmbs.llm.pipeline:create_torch_dataloader>.done',
-    'Pipeline<llm_pipeline>.PipelineStep<gnosys_llmbs.llm.pipeline:add_embeddings_to_dataloader>.start',
+    'Pipeline<llm_pipeline>.PipelineStep<ballm.llm.pipeline:create_torch_dataloader>.done',
+    'Pipeline<llm_pipeline>.PipelineStep<ballm.llm.pipeline:add_embeddings_to_dataloader>.start',
     'Applying Embedding Layer...',
     'Token Embeddings Shape: torch.Size([4, 256, 256])',
     'Pos Embeddings Shape: torch.Size([256, 256])',
     'Input Embeddings Shape: torch.Size([4, 256, 256])',
-    'Pipeline<llm_pipeline>.PipelineStep<gnosys_llmbs.llm.pipeline:add_embeddings_to_dataloader>.done',
+    'Pipeline<llm_pipeline>.PipelineStep<ballm.llm.pipeline:add_embeddings_to_dataloader>.done',
     ] == [r.message for r in caplog.records]

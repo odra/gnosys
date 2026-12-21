@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# gnosys.datasources/__init__.py tests
+# ballm.datasources tests
 # Copyright (C) 2026 Leonardo Rossetti
 
 from unittest.mock import MagicMock, patch, mock_open
 
 import pytest
 
-from gnosys_llmbs import datasource
+from ballm import datasource
 
 
 def test_read_from_file_ok():
@@ -38,7 +38,7 @@ def test_read_err():
 def test_read_file_ok():
     m = MagicMock(return_value='foobar')
 
-    with patch('gnosys_llmbs.datasource.read_from_file', m):
+    with patch('ballm.datasource.read_from_file', m):
         res = datasource.read('file:///mydata.txt')
 
     assert 'foobar' == res
